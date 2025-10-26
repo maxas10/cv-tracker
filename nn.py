@@ -1,6 +1,4 @@
 #@markdown We implemented some functions to visualize the hand landmark detection results. <br/> Run the following cell to activate the functions.
-
-from mediapipe import solutions
 from mediapipe.framework.formats import landmark_pb2
 import numpy as np
 import mediapipe as mp
@@ -49,16 +47,22 @@ def draw_landmarks_on_image(rgb_image, detection_result):
     cx5, cy5 = int(hand_landmarks[5].x * w), int(hand_landmarks[5].y * h)
     retract = 45
     #     cv2.circle(annotated_image, (cx, cy), 10, (0, 0, 255), thickness=-1)
-    if abs(cy5-cy8) > abs(cx5-cx8):
-        if cy5-cy8 > retract:
-            all_circles.append([annotated_image, (cx8, cy8), 10, (0,0,0), -1])
-        if cy8-cy5 > retract:
-            all_circles.append([annotated_image, (cx8, cy8), 10, (0,0,0), -1])
-    else:
-        if cx5-cx8 > retract:
-            all_circles.append([annotated_image, (cx8, cy8), 10, (0,0,0), -1])
-        if cx8-cx5 > retract:
-            all_circles.append([annotated_image, (cx8, cy8), 10, (0,0,0), -1])
+    # if abs(cy5-cy8) > abs(cx5-cx8):
+    #     if cy5-cy8 > retract:
+    #         all_circles.append([annotated_image, (cx8, cy8), 10, (0,0,0), -1])
+    #         cv2.line(annotated_image, (cx8, cy8), (cx5, cy5), (0,0,0), 2)
+    #     if cy8-cy5 > retract:
+    #         all_circles.append([annotated_image, (cx8, cy8), 10, (0,0,0), -1])
+    #         cv2.line(annotated_image, (cx8, cy8), (cx5, cy5), (0,0,0), 2)
+    # else:
+    #     if cx5-cx8 > retract:
+    #         all_circles.append([annotated_image, (cx8, cy8), 10, (0,0,0), -1])
+    #         cv2.line(annotated_image, (cx8, cy8), (cx5, cy5), (0,0,0), 2)
+    #     if cx8-cx5 > retract:
+    #         all_circles.append([annotated_image, (cx8, cy8), 10, (0,0,0), -1])
+    #         cv2.line(annotated_image, (cx8, cy8), (cx5, cy5), (0,0,0), 2)
+    all_circles.append([annotated_image, (cx8, cy8), 10, (0,0,0), -1])
+    cv2.line(annotated_image, (cx8, cy8), (cx5, cy5), (0,0,0), 5)
     cv2.circle(annotated_image, (cx5, cy5), 10, (0, 0, 255), thickness=-1)
 
     #8,5,4
